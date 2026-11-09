@@ -15,12 +15,12 @@ Requiere macOS y `python3` (viene con las Xcode Command Line Tools: `xcode-selec
 ./install.sh
 ```
 
-Crea un entorno virtual con las dependencias, registra un agente de inicio y abre el panel. Para quitarlo: `./uninstall.sh`.
+Copia la app a `~/Library/Application Support/bateria-perifericos`, crea allí un entorno virtual con las dependencias, registra un agente de inicio y abre el panel. Puedes borrar la carpeta descargada después. Para quitarlo: `./uninstall.sh`.
 
 También puedes leer la batería desde la terminal, sin el icono:
 
 ```bash
-.venv/bin/python bateria
+"$HOME/Library/Application Support/bateria-perifericos/.venv/bin/python" bateria
 ```
 
 ## Qué dispositivos lee
@@ -38,7 +38,7 @@ Notas:
 
 - **Audífonos G535:** no reportan un porcentaje. Se calcula con el voltaje y una curva típica de litio, así que es aproximado.
 - **Dispositivos que duermen:** el mouse y el teclado dejan de responder cuando no se usan. El panel conserva la última lectura y la marca como "Sin lectura reciente".
-- **Teclado con receptor Compx:** macOS pide el permiso de Monitoreo de entrada. Añade `.venv/bin/python` en Ajustes del Sistema > Privacidad y seguridad > Monitoreo de entrada.
+- **Teclado con receptor Compx:** macOS pide el permiso de Monitoreo de entrada. Añade `~/Library/Application Support/bateria-perifericos/.venv/bin/python` en Ajustes del Sistema > Privacidad y seguridad > Monitoreo de entrada.
 - El protocolo del receptor Compx lo documentaron otros proyectos ([HaloBattery](https://github.com/ahmedkhursheed23/HaloBattery), [mousedock](https://github.com/late-autumn-gif/mousedock), [aula-f75-linux](https://github.com/trenbolone1122/aula-f75-linux)). Aquí solo se envía la consulta de batería, nunca configuración, luces ni firmware.
 
 ## Tiempo estimado
@@ -54,8 +54,9 @@ Al principio usa la autonomía publicada por el fabricante (`SPEC_HOURS` en `bat
 ## Desarrollo
 
 ```bash
-.venv/bin/python test_bateria.py
-.venv/bin/python bateria_menu.py --abrir   # abre el panel a los 5 segundos
+PY="$HOME/Library/Application Support/bateria-perifericos/.venv/bin/python"
+"$PY" test_bateria.py
+"$PY" bateria_menu.py --abrir   # abre el panel a los 5 segundos
 ```
 
 El diseño del panel está descrito en [DESIGN.md](DESIGN.md).
