@@ -201,7 +201,8 @@ class Delegate(NSObject):
 
     @objc.python_method
     def poll(self):
-        with LOCK:
+        # Este hilo no tiene autorelease pool: sin él, cada lectura HID deja ~150 objetos de IOKit sin liberar.
+        with LOCK, objc.autorelease_pool():
             state = collect_state()
         AppHelper.callAfter(self.apply, state)
 
